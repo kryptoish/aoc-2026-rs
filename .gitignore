@@ -1,0 +1,4 @@
+/target/
+
+# Uncomment if you don't want to commit AoC puzzle inputs:
+# inputs/*.txt
