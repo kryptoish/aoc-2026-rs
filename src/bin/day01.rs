@@ -8,7 +8,7 @@ fn part1(input: &str) -> i64 {
     
     // Main implementation
     for num in input.lines().map(|line| line.parse::<i32>().unwrap()) {
-        *map.entry(num).or_insert(1) += 1;
+        *map.entry(num).or_insert(0) += 1;
     }
 
     // get top 3
