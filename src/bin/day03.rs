@@ -29,6 +29,10 @@ fn part1(input: &str) -> i32 {
     squares
 }
 
+// Just read part 2, Im cooked. 
+// Prob just go through every pair of trees again and check distance
+// then mirror to left and down to check or smth. Should cover all cases
+// will do tmr 
 fn part2(input: &str) -> i32 {
     0
 }
