@@ -32,8 +32,30 @@ fn part1(input: &str) -> i32 {
     total_inst.try_into().unwrap()
 }
 
+// Same method still works??
 fn part2(input: &str) -> i32 {
-    0
+    let bytes: Vec<u8> = input.bytes().filter(|&b| b != b'\n').collect();
+    let len = bytes.len();
+
+    let mut inst = 0;
+    'period: for p in 1..=len {
+        for r in 0..p {
+            let mut expected: Option<u8> = None; // store the last repeating period in the index
+            for i in (r..len).step_by(p) {
+                if bytes[i] == b'?' {
+                    continue;
+                }
+                match expected {
+                    None => expected = Some(bytes[i]),
+                    Some(prev) if prev != bytes[i] => continue 'period, // jmp to line
+                    _ => {}
+                }
+            }
+        }
+        inst = p;
+        break;
+    }
+    inst.try_into().unwrap()
 }
 
 fn main() {
