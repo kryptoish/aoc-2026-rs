@@ -1,4 +1,5 @@
 use std::collections::HashSet;
+use std::collections::VecDeque;
 
 const INPUT: &str = include_str!("../../inputs/day05.txt");
 
@@ -20,7 +21,7 @@ fn part1(input: &str) -> i64 {
 fn apply(val: i64, op: &str) -> i64 {
     // literal button parsing instead of a general regex
     // [bksp] [0->3] [*6] [7] [oct] [*8] [1] [1->9] [/2]
-    match op {
+    let next = match op {
         "7" => val * 10 + 7,
         "1" => val * 10 + 1,
         "*6" => val * 6,
@@ -31,11 +32,40 @@ fn apply(val: i64, op: &str) -> i64 {
         "oct"  => format!("{:o}", val).parse().unwrap_or(val),
         "bksp" => val / 10,
         _      => panic!("Unknown button: {op}"),
+    };
+
+    if next > 9999 {
+        val
+    }
+    else {
+        next
     }
 }
 
-fn part2(input: &str) -> i32 {
-    0
+// i assume bfs should work here where a button is a edge and num is node 
+fn part2(input: &str) -> i64 {
+    let ops: Vec<&str> = input.split_whitespace().map(|s| s.trim_matches(&['[', ']'][..])).collect();
+    let mut visited = [false; 10_000];
+    let mut queue = VecDeque::new();
+
+    visited[0] = true;
+    queue.push_back(0);
+
+    while let Some(curr) = queue.pop_front() {
+        for &op in &ops {
+            let next = apply(curr, op);
+            if !visited[next as usize] {
+                visited[next as usize] = true;
+                queue.push_back(next); //avoids cycles and once goes past 9999 goes back and does
+                                       //another op and so forth
+            }
+        }
+    }
+    
+    //sumnums
+    visited.iter().enumerate()
+        .filter_map(|(num, &seen)| if seen { Some(num as i64) } else {None})
+        .sum()
 }
 
 fn main() {
